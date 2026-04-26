@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Ibu 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7a9171;
+    --sage-light: #a8bf9e;
+    --sage-dark: #4d6b4a;
+    --cream: #f5f0e8;
+    --warm-white: #faf7f2;
+    --blush: #e8d8c4;
+    --gold: #c9a96e;
+    --text-dark: #3a3228;
+    --text-mid: #6b5e52;
+    --text-light: #9e8e82;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(245, 240, 232, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(122,145,113,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--sage-dark);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sage-dark);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .nav-btn:hover { background: var(--sage); transform: scale(1.03); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #e8ede4 0%, #f0ece3 40%, #e6dfd3 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-flowers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* SVG botanical decorations */
+  .flower-tl { position: absolute; top: -10px; left: -20px; width: 320px; opacity: 0.55; }
+  .flower-tr { position: absolute; top: -10px; right: -20px; width: 260px; opacity: 0.45; transform: scaleX(-1); }
+  .flower-bl { position: absolute; bottom: 60px; left: 0; width: 220px; opacity: 0.35; }
+  .flower-br { position: absolute; bottom: 40px; right: 0; width: 200px; opacity: 0.35; transform: scaleX(-1); }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 60px;
+    max-width: 1100px;
+    width: 100%;
+    padding: 0 48px;
+  }
+
+  .hero-text { text-align: center; }
+
+  .hero-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+
+  .hero-title span {
+    color: var(--sage-dark);
+  }
+
+  .hero-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    max-width: 420px;
+    margin: 0 auto 36px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sage-dark);
+    color: white;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 40px;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    transition: transform 0.3s, background 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+
+  .hero-cta:hover { transform: translateY(-2px); background: var(--sage); }
+
+  .hero-photo-wrap {
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.6s forwards;
+  }
+
+  .hero-photo-frame {
+    width: 260px;
+    height: 320px;
+    background: white;
+    padding: 10px 10px 40px;
+    box-shadow: 8px 12px 40px rgba(58,50,40,0.18);
+    transform: rotate(2.5deg);
+    position: relative;
+  }
+
+  .hero-photo-frame img,
+  .hero-photo-placeholder {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #c8d8c4 0%, #b5cbb0 100%);
+  }
+
+  .hero-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 6px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    padding: 0 12px;
+    line-height: 1.4;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--sage);
+    animation: bounce 2s infinite;
+    font-size: 1.2rem;
+  }
+
+  /* ── JOURNEY ── */
+  #perjalanan {
+    padding: 90px 48px;
+    background: var(--warm-white);
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--text-light);
+    letter-spacing: 0.08em;
+    font-style: italic;
+    margin-bottom: 60px;
+  }
+
+  .timeline-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    max-width: 1050px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .timeline-track::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 60px;
+    right: 60px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--sage-light), transparent);
+    z-index: 0;
+  }
+
+  .timeline-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+    cursor: default;
+    transition: transform 0.3s;
+  }
+
+  .timeline-item:hover { transform: translateY(-6px); }
+
+  .timeline-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--sage-dark);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 3px solid var(--warm-white);
+    box-shadow: 0 0 0 2px var(--sage-light);
+    flex-shrink: 0;
+  }
+
+  .timeline-img {
+    width: 130px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(58,50,40,0.12);
+  }
+
+  .timeline-img-placeholder {
+    width: 130px;
+    height: 110px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #d4e0d0, #c0d4bb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 16px rgba(58,50,40,0.12);
+  }
+
+  .timeline-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+  }
+
+  .timeline-desc {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.5;
+    max-width: 120px;
+    font-style: italic;
+  }
+
+  /* ── QUOTE BANNER ── */
+  #quote {
+    background: var(--sage-dark);
+    padding: 80px 48px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  #quote::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3C/svg%3E") center/300px repeat;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.2);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: white;
+    font-style: italic;
+    line-height: 1.7;
+    max-width: 680px;
+    margin: 0 auto 20px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .quote-heart {
+    color: rgba(255,255,255,0.5);
+    font-size: 1.2rem;
+  }
+
+  /* ── UCAPAN ── */
+  #ucapan {
+    padding: 90px 48px;
+    background: var(--cream);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .cards-wrapper {
+    position: relative;
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+
+  .cards-track {
+    display: flex;
+    gap: 24px;
+    overflow: hidden;
+    padding: 10px 4px;
+  }
+
+  .ucapan-card {
+    flex: 0 0 calc(20% - 20px);
+    background: white;
+    border-radius: 16px;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(58,50,40,0.08);
+    border: 1px solid rgba(122,145,113,0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .ucapan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(58,50,40,0.14);
+  }
+
+  .ucapan-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--sage-light), var(--sage));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: white;
+    font-weight: bold;
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--sage-light);
+  }
+
+  .ucapan-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .ucapan-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    color: var(--sage-dark);
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  .ucapan-msg {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .ucapan-heart {
+    margin-top: 14px;
+    color: var(--sage-light);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .ucapan-heart:hover { color: #d45f5f; transform: scale(1.2); }
+
+  .carousel-btns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .carousel-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sage);
+    background: white;
+    color: var(--sage-dark);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .carousel-btn:hover { background: var(--sage-dark); color: white; }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .dot.active { background: var(--sage-dark); transform: scale(1.3); }
+
+  /* ── GALLERY ── */
+  #galeri {
+    padding: 90px 48px;
+    background: var(--warm-white);
+    text-align: center;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 10px;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(58,50,40,0.1);
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .gallery-item:nth-child(3) { grid-row: span 2; }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+
+  .gallery-item:hover { transform: scale(1.03); }
+
+  .gallery-thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #d4e0d0, #c0d4bb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  /* ── MUSIC PLAYER ── */
+  #player {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 200;
+    background: rgba(40,50,38,0.96);
+    backdrop-filter: blur(16px);
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-top: 1px solid rgba(122,145,113,0.3);
+  }
+
+  .player-art {
+    width: 46px; height: 46px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .player-info { flex: 1; min-width: 0; }
+
+  .player-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: white;
+    font-style: italic;
+  }
+
+  .player-artist {
+    font-size: 0.75rem;
+    color: var(--sage-light);
+    letter-spacing: 0.06em;
+  }
+
+  .player-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .ctrl-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 4px;
+  }
+
+  .ctrl-btn:hover { color: white; }
+
+  .play-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: white;
+    border: none;
+    color: var(--sage-dark);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .play-btn:hover { transform: scale(1.08); background: var(--cream); }
+
+  .player-time {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    min-width: 90px;
+    text-align: right;
+  }
+
+  .progress-bar {
+    flex: 2;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--sage-light);
+    border-radius: 4px;
+    width: 28%;
+    transition: width 0.1s linear;
+  }
+
+  .vol-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vol-ctrl input[type=range] {
+    width: 70px;
+    accent-color: var(--sage-light);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 48px 100px;
+    background: var(--sage-dark);
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .footer-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; padding: 0 20px; gap: 30px; }
+    .hero-photo-frame { width: 200px; height: 260px; margin: 0 auto; }
+    .hero-photo-placeholder { height: 200px; }
+    .timeline-track { flex-wrap: wrap; justify-content: center; gap: 24px; }
+    .timeline-track::before { display: none; }
+    .timeline-item { flex: 0 0 calc(33% - 16px); }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 1; }
+    .ucapan-card { flex: 0 0 calc(50% - 12px); }
+    #player { flex-wrap: wrap; padding: 12px 20px; gap: 14px; }
+    .progress-bar { display: none; }
+    footer { padding: 30px 20px 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Untuk Ibu 🤍</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#perjalanan">Perjalanan Ibu</a></li>
+    <li><a href="#ucapan">Ucapan Kami</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#ucapan">Untuk Ibu</a></li>
+  </ul>
+  <button class="nav-btn" onclick="togglePlay()">🎵 Mainkan Muzik</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-flowers">
+    <!-- Floral SVG Top Left -->
+    <svg class="flower-tl" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="220" rx="55" ry="75" fill="#c9b896" opacity="0.4" transform="rotate(-30 60 220)"/>
+      <ellipse cx="80" cy="200" rx="45" ry="65" fill="#d4c9a8" opacity="0.35" transform="rotate(-10 80 200)"/>
+      <circle cx="90" cy="180" r="38" fill="#e8d8b4" opacity="0.4"/>
+      <ellipse cx="150" cy="260" rx="40" ry="55" fill="#b8cdb4" opacity="0.35" transform="rotate(20 150 260)"/>
+      <path d="M20 280 Q80 200 160 160 Q220 130 280 100" stroke="#7a9171" stroke-width="1.5" fill="none" opacity="0.5"/>
+      <path d="M40 300 Q100 240 170 200" stroke="#7a9171" stroke-width="1" fill="none" opacity="0.4"/>
+      <ellipse cx="180" cy="140" rx="18" ry="10" fill="#a8bf9e" opacity="0.5" transform="rotate(-45 180 140)"/>
+      <ellipse cx="200" cy="120" rx="15" ry="8" fill="#a8bf9e" opacity="0.4" transform="rotate(-30 200 120)"/>
+    </svg>
+    <!-- Floral SVG Top Right -->
+    <svg class="flower-tr" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="220" rx="55" ry="75" fill="#c9b896" opacity="0.4" transform="rotate(-30 60 220)"/>
+      <ellipse cx="80" cy="200" rx="45" ry="65" fill="#d4c9a8" opacity="0.35" transform="rotate(-10 80 200)"/>
+      <circle cx="90" cy="180" r="38" fill="#e8d8b4" opacity="0.4"/>
+      <ellipse cx="150" cy="260" rx="40" ry="55" fill="#b8cdb4" opacity="0.35" transform="rotate(20 150 260)"/>
+      <path d="M20 280 Q80 200 160 160 Q220 130 280 100" stroke="#7a9171" stroke-width="1.5" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="hero-subtitle">Selamat Ulang Tahun</p>
+      <h1 class="hero-title"><span>Ibu Tersayang</span> ♡</h1>
+      <p class="hero-desc">
+        Terima kasih atas setiap doa, cinta dan pengorbanan.<br>
+        Kami menyayangi Ibu hari ini, esok, dan selamanya.
+      </p>
+      <a href="#perjalanan" class="hero-cta">♡ Lihat Perjalanan Ibu</a>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <div class="hero-photo-placeholder">🌸</div>
+        <div class="photo-caption">Terima kasih kerana menjadi cahaya dalam hidup kami ♡</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">⌄</div>
+</section>
+
+<!-- PERJALANAN -->
+<section id="perjalanan">
+  <h2 class="section-title reveal">Perjalanan Ibu</h2>
+  <p class="section-sub reveal">Sebuah perjalanan cinta tanpa syarat.</p>
+
+  <div class="timeline-track">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">1</div>
+      <div class="timeline-img-placeholder">💍</div>
+      <div class="timeline-label">Awal Perkahwinan</div>
+      <div class="timeline-desc">Permulaan sebuah cinta dan doa bersama membina keluarga.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">2</div>
+      <div class="timeline-img-placeholder">🍼</div>
+      <div class="timeline-label">Kehadiran Anak Pertama</div>
+      <div class="timeline-desc">Kebahagiaan berganda, hati penuh syukur.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">3</div>
+      <div class="timeline-img-placeholder">🤱</div>
+      <div class="timeline-label">Mommy Sepenuh Masa</div>
+      <div class="timeline-desc">Hari-hari penuh cinta, penat yang tak pernah dikisah.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">4</div>
+      <div class="timeline-img-placeholder">🌻</div>
+      <div class="timeline-label">Membesarkan Dengan Kasih</div>
+      <div class="timeline-desc">Mendidik dengan sabar, membimbing dengan doa.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">5</div>
+      <div class="timeline-img-placeholder">🌳</div>
+      <div class="timeline-label">Anak-Anak Semakin Besar</div>
+      <div class="timeline-desc">Melihat kami berkembang adalah kebanggaan terbesar Ibu.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">6</div>
+      <div class="timeline-img-placeholder">💚</div>
+      <div class="timeline-label">Cinta Yang Kekal Selamanya</div>
+      <div class="timeline-desc">Terima kasih Ibu, kerana sentiasa ada untuk kami, dalam setiap langkah.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BANNER -->
+<section id="quote">
+  <span class="quote-mark" style="font-size:4rem; color:rgba(255,255,255,0.15);">"</span>
+  <p class="quote-text">
+    Seorang Ibu memegang tangan kita seketika,<br>tetapi hatinya untuk selamanya.
+  </p>
+  <div class="quote-heart">♡</div>
+</section>
+
+<!-- UCAPAN -->
+<section id="ucapan">
+  <h2 class="section-title reveal">Ucapan Dari Anak-Anak</h2>
+  <p class="section-sub reveal">Dari hati yang paling dalam ♡</p>
+
+  <div class="cards-wrapper reveal">
+    <div class="cards-track" id="cardsTrack">
+      <div class="ucapan-card">
+        <div class="ucapan-avatar">👧</div>
+        <div class="ucapan-name">Anak Sulung</div>
+        <div class="ucapan-badge">🤍</div>
+        <p class="ucapan-msg">Terima kasih Ibu atas setiap pengorbanan dan doa. Ibu adalah contoh terbaik dalam hidup saya. Semoga Ibu sentiasa sihat dan bahagia.</p>
+        <span class="ucapan-heart">♡</span>
+      </div>
+      <div class="ucapan-card">
+        <div class="ucapan-avatar">👦</div>
+        <div class="ucapan-name">Anak Kedua</div>
+        <div class="ucapan-badge">🤍</div>
+        <p class="ucapan-msg">Ibu adalah cinta pertama saya. Terima kasih kerana sentiasa percaya pada saya dan menjadi tempat saya pulang.</p>
+        <span class="ucapan-heart">♡</span>
+      </div>
+      <div class="ucapan-card">
+        <div class="ucapan-avatar">👧</div>
+        <div class="ucapan-name">Anak Ketiga</div>
+        <div class="ucapan-badge">🤍</div>
+        <p class="ucapan-msg">Terima kasih Ibu kerana mengajar saya erti sabar dan kuat. I love you so much!</p>
+        <span class="ucapan-heart">♡</span>
+      </div>
+      <div class="ucapan-card">
+        <div class="ucapan-avatar">👦</div>
+        <div class="ucapan-name">Anak Keempat</div>
+        <div class="ucapan-badge">🤍</div>
+        <p class="ucapan-msg">Setiap nasihat Ibu adalah bekal dalam hidup saya. Semoga Ibu sentiasa dalam lindunganNya.</p>
+        <span class="ucapan-heart">♡</span>
+      </div>
+      <div class="ucapan-card">
+        <div class="ucapan-avatar">👶</div>
+        <div class="ucapan-name">Anak Bongsu</div>
+        <div class="ucapan-badge">🤍</div>
+        <p class="ucapan-msg">Terima kasih kerana menjadi superhero saya sejak kecil sampai sekarang. Happy Birthday Ibu!</p>
+        <span class="ucapan-heart">♡</span>
+      </div>
+    </div>
+
+    <div class="carousel-btns">
+      <button class="carousel-btn" onclick="slide(-1)">←</button>
+      <button class="carousel-btn" onclick="slide(1)">→</button>
+    </div>
+
+    <div class="carousel-dots" id="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeri">
+  <h2 class="section-title reveal">Kenangan Indah Bersama</h2>
+  <p class="section-sub reveal">Setiap gambar, seribu kenangan manis ♡</p>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🌸</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🌼</div>
+    </div>
+    <div class="gallery-item" style="aspect-ratio: auto;">
+      <div class="gallery-placeholder" style="aspect-ratio:1;">🌺</div>
+      <div class="gallery-placeholder" style="aspect-ratio:1; margin-top:14px;">🌷</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🌻</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🌹</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">💐</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🍃</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🌿</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">☘️</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Untuk Ibu 🤍</div>
+  <p class="footer-text">Dibuat dengan sepenuh cinta, untuk Ibu yang paling kami sayang.</p>
+</footer>
+
+<!-- MUSIC PLAYER -->
+<div id="player">
+  <div class="player-art">🎵</div>
+  <div class="player-info">
+    <div class="player-title">Kau Rahmatku</div>
+    <div class="player-artist">By Hijjaz</div>
+  </div>
+  <div class="player-controls">
+    <button class="ctrl-btn" title="Shuffle">⇄</button>
+    <button class="ctrl-btn" onclick="prevTrack()">⏮</button>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <button class="ctrl-btn" onclick="nextTrack()">⏭</button>
+    <button class="ctrl-btn" title="Repeat">↺</button>
+  </div>
+  <div class="progress-bar" onclick="seekProgress(event)">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <div class="player-time" id="playerTime">01:24 / 04:53</div>
+  <div class="vol-ctrl">
+    <span style="color:rgba(255,255,255,0.5); font-size:0.85rem;">🔊</span>
+    <input type="range" min="0" max="100" value="70">
+  </div>
+</div>
+
+<script>
+  // ── REVEAL ON SCROLL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── UCAPAN HEART TOGGLE ──
+  document.querySelectorAll('.ucapan-heart').forEach(h => {
+    h.addEventListener('click', function() {
+      this.style.color = this.style.color === 'rgb(212, 95, 95)' ? '' : '#d45f5f';
+    });
+  });
+
+  // ── CAROUSEL ──
+  let currentSlide = 0;
+  const track = document.getElementById('cardsTrack');
+  const dots = document.querySelectorAll('.dot');
+  const totalCards = 5;
+
+  function slide(dir) {
+    currentSlide = Math.max(0, Math.min(totalCards - 1, currentSlide + dir));
+    const cardW = track.querySelector('.ucapan-card').offsetWidth + 24;
+    track.scrollTo({ left: currentSlide * cardW, behavior: 'smooth' });
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  }
+
+  dots.forEach((d, i) => d.addEventListener('click', () => { currentSlide = i; slide(0); }));
+
+  // ── MUSIC PLAYER (simulated) ──
+  let playing = false;
+  let progress = 28;
+  let timer;
+
+  function togglePlay() {
+    playing = !playing;
+    document.getElementById('playBtn').textContent = playing ? '⏸' : '▶';
+    if (playing) {
+      timer = setInterval(() => {
+        progress = Math.min(100, progress + 0.03);
+        document.getElementById('progressFill').style.width = progress + '%';
+        const total = 293; // 4:53 in seconds
+        const current = Math.round((progress / 100) * total);
+        const cm = String(Math.floor(current / 60)).padStart(2, '0');
+        const cs = String(current % 60).padStart(2, '0');
+        document.getElementById('playerTime').textContent = `${cm}:${cs} / 04:53`;
+        if (progress >= 100) { clearInterval(timer); playing = false; document.getElementById('playBtn').textContent = '▶'; }
+      }, 200);
+    } else {
+      clearInterval(timer);
+    }
+  }
+
+  function seekProgress(e) {
+    const bar = e.currentTarget;
+    progress = (e.offsetX / bar.offsetWidth) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  }
+
+  function prevTrack() { progress = 0; document.getElementById('progressFill').style.width = '0%'; }
+  function nextTrack() { progress = 0; document.getElementById('progressFill').style.width = '0%'; }
+</script>
+</body>
+</html>
